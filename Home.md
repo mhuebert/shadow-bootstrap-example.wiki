@@ -25,3 +25,15 @@ Under a build's **:js-options** key, you can specify custom `:resolve` options:
 :js-options {:resolve {"react" {:target :global 
                                 :global "React"}}}
 ```
+
+## NPM dependencies
+
+To include an npm module as a dependency of a library which can be consumed by other apps, put it in the `deps.cljs` file in a source root directory, like so:
+
+_in src/deps.cljs:_
+
+```
+{:npm-deps {"react" "16.0.0"}}
+```
+
+Build tools will then attempt to install `react` from `npm` on your behalf.
