@@ -2,28 +2,35 @@ Q&A / Notes on Shadow-CLJS JS deps
 
 ## Using JavaScript dependencies
 
-Under a build's **:js-options** key, you can specify custom `:resolve` options:
-
-#### Resolve  to a file in my project
+To _consume_ a javascript library, eg. `my-lib`, require it using string syntax:
 
 ```
-:js-options {:resolve {"react" {:target :file 
-                                :file "path/from/project/root.js"}}}
+(ns some-app.core
+  (:require ["my-lib" :as my-lib]))
 ```
 
-#### Resolve to a file in an npm module
+By default, shadow will look for `my-lib` as a package in `node_modules` (provided by you). But you can override this behaviour with the `:js-options` key in a shadow build:
+
+#### Resolve to a file in my project
 
 ```
-:js-options {:resolve {"react" {:target :npm 
-                                :require "react/some/path.js"
-                                :require-min "react/some/path.min.js"}}}
+:js-options {:resolve {"my-lib" {:target :file 
+                                 :file "path/from/project/root.js"}}}
+```
+
+#### Resolve to a specific file in an npm module
+
+```
+:js-options {:resolve {"my-lib" {:target :npm 
+                                 :require "react/some/path.js"
+                                 :require-min "react/some/path.min.js"}}}
 ```
 
 #### Resolve to a global variable
 
 ```
-:js-options {:resolve {"react" {:target :global 
-                                :global "React"}}}
+:js-options {:resolve {"my-lib" {:target :global 
+                                 :global "React"}}}
 ```
 
 ## NPM dependencies
