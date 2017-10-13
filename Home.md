@@ -11,14 +11,16 @@ To _consume_ a javascript library, eg. `my-lib`, require it using string syntax:
 
 By default, shadow will look for `my-lib` as a package in `node_modules` (provided by you). But you can override this behaviour with the `:js-options` key in a shadow build:
 
-#### Resolve to a file in my project
+### `:resolve` options:
+
+#### a file in the project
 
 ```
 :js-options {:resolve {"my-lib" {:target :file 
                                  :file "path/from/project/root.js"}}}
 ```
 
-#### Resolve to a specific file in an npm module
+#### a file inside an npm module
 
 ```
 :js-options {:resolve {"my-lib" {:target :npm 
@@ -26,7 +28,7 @@ By default, shadow will look for `my-lib` as a package in `node_modules` (provid
                                  :require-min "react/some/path.min.js"}}}
 ```
 
-#### Resolve to a global variable
+#### a global variable
 
 ```
 :js-options {:resolve {"my-lib" {:target :global 
